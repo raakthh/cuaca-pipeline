@@ -1,0 +1,9 @@
+.venv/
+.env
+data/raw/
+data/quarantine/
+data/warehouse/
+*.duckdb
+logs/
+__pycache__/
+.ipynb_checkpoints/
