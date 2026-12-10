@@ -1,5 +1,6 @@
-import pandas as pd
 from pathlib import Path
+
+import pandas as pd
 
 files = list(Path("data/raw").rglob("*.parquet"))
 df = pd.concat([pd.read_parquet(f) for f in files], ignore_index=True)
