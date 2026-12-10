@@ -1,10 +1,10 @@
 {
-  "run_id": "20261209T131247_0a766a",
-  "rows_in": 128160,
-  "rows_valid": 128160,
+  "run_id": "manual__2026-12-10T06_25_21.107981_00_00",
+  "rows_in": 128280,
+  "rows_valid": 128280,
   "rows_quarantined": 0,
   "quarantine_ratio": 0.0,
   "top_reasons": {},
-  "valid_path": "D:\\aakuliah\\semester 5\\Data Processing Workflow - P. Isbat\\praktikum\\project-akhir\\cuaca-pipeline\\data\\staging\\validated.parquet",
+  "valid_path": "/opt/airflow/project/data/staging/validated.parquet",
   "quarantine_path": null
 }
