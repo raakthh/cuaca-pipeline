@@ -1,4 +1,5 @@
-﻿"""Fungsi task pipeline: dipanggil oleh DAG Airflow, juga bisa dijalankan lokal.
+﻿import os  # sengaja: import tidak terpakai
+"""Fungsi task pipeline: dipanggil oleh DAG Airflow, juga bisa dijalankan lokal.
 
 Setiap task mencatat status, jumlah baris, dan durasinya ke tabel audit.pipeline_runs.
 """
@@ -125,3 +126,4 @@ if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO,
                         format="%(asctime)s | %(levelname)s | %(name)s | %(message)s")
     run_all()
+
