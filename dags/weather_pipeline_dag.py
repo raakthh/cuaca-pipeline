@@ -1,4 +1,4 @@
-﻿"""DAG pipeline cuaca: ingest -> validasi -> transformasi -> warehouse -> cek kualitas."""
+﻿"""DAG pipeline cuaca: ingest -> validasi -> transformasi -> warehouse -> cek kualitas -> model."""
 from datetime import datetime, timedelta
 
 from airflow import DAG
@@ -31,5 +31,6 @@ with DAG(
     load_dimensions = PythonOperator(task_id="load_dimensions", python_callable=p.load_dimensions_task)
     load_fact = PythonOperator(task_id="load_fact", python_callable=p.load_fact_task)
     dq_checks = PythonOperator(task_id="dq_checks", python_callable=p.dq_task)
+    train_model = PythonOperator(task_id="train_model", python_callable=p.train_task)
 
-    ingest_api >> validate_data >> transform_data >> load_dimensions >> load_fact >> dq_checks
+    ingest_api >> validate_data >> transform_data >> load_dimensions >> load_fact >> dq_checks >> train_model

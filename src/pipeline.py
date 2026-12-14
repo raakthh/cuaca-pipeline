@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 
 import pandas as pd
 
+from src.analytics.train_model import run_training
 from src.common import config
 from src.ingestion.fetch_weather import ingest
 from src.modeling import load_warehouse as wh
@@ -110,7 +111,15 @@ def dq_task(run_id: str, **context):
     return len(results), sum(1 for v in results.values() if v == 0), "semua DQ check lolos"
 
 
-TASKS = [ingest_task, validate_task, transform_task, load_dimensions_task, load_fact_task, dq_task]
+@audited("train_model")
+def train_task(run_id: str, **context):
+    r = run_training(run_id=run_id)
+    return (r["rows"]["train"], r["rows"]["test"],
+            f"F1 model {r['model']['f1']} vs baseline {r['baseline_persistence']['f1']}")
+
+
+TASKS = [ingest_task, validate_task, transform_task, load_dimensions_task, load_fact_task, dq_task,
+         train_task]
 
 
 def run_all():
@@ -123,7 +132,5 @@ def run_all():
 
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO,
-                        format="%(asctime)s | %(levelname)s | %(name)s | %(message)s")
+                        format="%(asctime)s | %(levelname)s | %(message)s")
     run_all()
-
-

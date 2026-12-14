@@ -1,4 +1,4 @@
-"""Validasi data mentah terhadap kontrak; baris invalid dikarantina beserta alasannya."""
+﻿"""Validasi data mentah terhadap kontrak; baris invalid dikarantina beserta alasannya."""
 import json
 import logging
 import uuid
@@ -21,12 +21,12 @@ def read_raw(raw_dir=config.RAW_DIR) -> pd.DataFrame:
     files = sorted(raw_dir.rglob("*.parquet"))
     if not files:
         raise FileNotFoundError(f"Tidak ada file Parquet di {raw_dir}")
-        parts = []
+    parts = []
     for f in files:
         try:
             parts.append(pd.read_parquet(f).assign(source_file=f.name))
         except Exception as e:  # file rusak / terpotong -> sebutkan file mana
-            raise ValueError(f"File Parquet rusak: {f.parent.name}/{f.name} ({type(e).__name__})") from e
+            raise ValueError(f"Gagal membaca {f.parent.name}/{f.name}: {type(e).__name__}: {e}") from e
     df = pd.concat(parts, ignore_index=True)
     log.info("Membaca %d file, %d baris", len(files), len(df))
     return df
@@ -108,3 +108,4 @@ if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO,
                         format="%(asctime)s | %(levelname)s | %(name)s | %(message)s")
     print(json.dumps(run_validation(), indent=2))
+

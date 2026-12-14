@@ -9,7 +9,8 @@ from airflow.models import DagBag  # noqa: E402
 
 DAG_FOLDER = Path(__file__).resolve().parents[2] / "dags"
 DAG_ID = "weather_pipeline"
-URUTAN = ["ingest_api", "validate_data", "transform_data", "load_dimensions", "load_fact", "dq_checks"]
+URUTAN = ["ingest_api", "validate_data", "transform_data", "load_dimensions", "load_fact", "dq_checks",
+          "train_model"]
 
 
 @pytest.fixture(scope="module")
@@ -41,3 +42,4 @@ def test_jadwal_retry_dan_alert(dagbag):
     for task in dag.tasks:
         assert task.retries == 2
         assert task.on_failure_callback is not None
+
