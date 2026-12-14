@@ -1,8 +1,8 @@
 langkah,baris_sebelum,baris_sesudah,baris_terdampak,dampak
-standardisasi tipe,128280,128280,0,"time -> datetime, kolom numerik -> float, diurutkan per kota & waktu"
-hapus duplikat,128280,128280,0,mencegah satu jam dihitung dua kali
-missing value,128280,128280,0,"0 sel diisi (interpolasi/ffill maks 3 jam), 0 baris dibuang"
-join lokasi,128280,128280,0,menambah nama kota & jenis wilayah
-"ambang hujan 0,5 mm",128280,128280,20509,"porsi jam hujan turun dari 24.9% (>0 mm) ke 8.9% (>=0,5 mm); gerimis sangat tipis tidak dihitung hujan"
-tandai hujan ekstrem,128280,128280,115,outlier tidak dibuang agar kejadian ekstrem tetap teranalisis; dipakai untuk deteksi anomali
-fitur lag & target,128280,128280,5,"5 baris (jam terakhir tiap kota) tanpa target, dikecualikan saat training"
+standardisasi tipe,128760,128760,0,"time -> datetime, kolom numerik -> float, diurutkan per kota & waktu"
+hapus duplikat,128760,128760,0,mencegah satu jam dihitung dua kali
+missing value,128760,128760,0,"0 sel diisi (interpolasi/ffill maks 3 jam), 0 baris dibuang"
+join lokasi,128760,128760,0,menambah nama kota & jenis wilayah
+"ambang hujan 0,5 mm",128760,128760,20621,"porsi jam hujan turun dari 25.0% (>0 mm) ke 8.9% (>=0,5 mm); gerimis sangat tipis tidak dihitung hujan"
+tandai hujan ekstrem,128760,128760,115,outlier tidak dibuang agar kejadian ekstrem tetap teranalisis; dipakai untuk deteksi anomali
+fitur lag & target,128760,128760,5,"5 baris (jam terakhir tiap kota) tanpa target, dikecualikan saat training"

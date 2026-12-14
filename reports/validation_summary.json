@@ -1,7 +1,7 @@
 {
-  "run_id": "manual__2026-12-10T06_25_21.107981_00_00",
-  "rows_in": 128280,
-  "rows_valid": 128280,
+  "run_id": "scheduled__2026-12-13T00_00_00_00_00",
+  "rows_in": 128760,
+  "rows_valid": 128760,
   "rows_quarantined": 0,
   "quarantine_ratio": 0.0,
   "top_reasons": {},

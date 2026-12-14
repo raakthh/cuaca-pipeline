@@ -21,8 +21,13 @@ def read_raw(raw_dir=config.RAW_DIR) -> pd.DataFrame:
     files = sorted(raw_dir.rglob("*.parquet"))
     if not files:
         raise FileNotFoundError(f"Tidak ada file Parquet di {raw_dir}")
-    df = pd.concat([pd.read_parquet(f).assign(source_file=f.name) for f in files],
-                   ignore_index=True)
+        parts = []
+    for f in files:
+        try:
+            parts.append(pd.read_parquet(f).assign(source_file=f.name))
+        except Exception as e:  # file rusak / terpotong -> sebutkan file mana
+            raise ValueError(f"File Parquet rusak: {f.parent.name}/{f.name} ({type(e).__name__})") from e
+    df = pd.concat(parts, ignore_index=True)
     log.info("Membaca %d file, %d baris", len(files), len(df))
     return df
 
