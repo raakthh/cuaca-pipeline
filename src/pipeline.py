@@ -1,6 +1,4 @@
-﻿import os  # sengaja: import tidak terpakai
-import os  # sengaja: import tidak terpakai
-"""Fungsi task pipeline: dipanggil oleh DAG Airflow, juga bisa dijalankan lokal.
+﻿"""Fungsi task pipeline: dipanggil oleh DAG Airflow, juga bisa dijalankan lokal.
 
 Setiap task mencatat status, jumlah baris, dan durasinya ke tabel audit.pipeline_runs.
 """
